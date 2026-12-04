@@ -198,6 +198,37 @@ def compute_cir(
     return delay, fields
 
 
+def compute_angles(
+    paths: TracedPaths,
+) -> tuple[Float[Array, "*batch"], Float[Array, "*batch"]]:
+
+    vertices = paths.vertices
+
+    # Departure direction: TX -> first interaction
+    direction_t = (
+        vertices[..., 1, :]
+        - vertices[..., 0, :]
+    )
+
+    # Arrival look direction: RX -> last interaction
+    direction_r = (
+        vertices[..., -2, :]
+        - vertices[..., -1, :]
+    )
+
+    phi_t = jnp.arctan2(
+        direction_t[..., 1],
+        direction_t[..., 0]
+    )
+
+    phi_r = jnp.arctan2(
+        direction_r[..., 1],
+        direction_r[..., 0]
+    )
+
+    return phi_t, phi_r
+
+
 def _resolve_geometric_solver(
     solver: GeometricFieldSolver | None,
     solver_kwargs: dict[str, Any],

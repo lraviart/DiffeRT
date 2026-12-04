@@ -93,4 +93,4 @@ path = "../differt-core/Cargo.toml"
 pattern = '^version = "(?P<version>[^"]+)'
 
 [tool.uv.sources]
-differt_core = { workspace = true }
+# differt_core = { workspace = true }
