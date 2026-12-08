@@ -540,7 +540,7 @@ def _make_gh_role(
 
 
 def setup(app: Sphinx) -> None:
-    typing.GENERATING_DOCS = True  # type: ignore[ty:missing-attribute]
+    typing.GENERATING_DOCS = True  # type: ignore[ty:unresolved-attribute]
 
     # Patch to avoid expanding the ArrayLike union type, which takes a lot
     # of space and is less readable.

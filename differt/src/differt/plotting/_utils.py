@@ -20,7 +20,7 @@ from typing import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Generator, MutableMapping
+    from collections.abc import Callable, Iterator, MutableMapping
 
     from matplotlib.figure import Figure as MplFigure
     from mpl_toolkits.mplot3d import Axes3D
@@ -53,7 +53,7 @@ class _Config:
             self.defaults = replace(self.defaults, **defaults)
 
     @contextmanager
-    def with_defaults(self, /, **defaults: Any) -> Generator[None, None, None]:
+    def with_defaults(self, /, **defaults: Any) -> Iterator[None]:
         old_defaults = self.defaults
         with self.lock:
             try:
@@ -231,9 +231,7 @@ def update_defaults(backend: str | None = None, **kwargs: Any) -> BackendName:
 
 
 @contextmanager
-def use(
-    backend: str | None = None, **kwargs: Any
-) -> Generator[BackendName, None, None]:
+def use(backend: str | None = None, **kwargs: Any) -> Iterator[BackendName]:
     """
     Create a context manager that updates plotting defaults and returns the current default backend.
 
@@ -680,7 +678,7 @@ def process_kwargs(
 @contextmanager
 def reuse(
     backend: LiteralString | None = None, pass_all_kwargs: bool = False, **kwargs: Any
-) -> Generator[Canvas | MplFigure | Figure, None, None]:
+) -> Iterator[Canvas | MplFigure | Figure]:
     """Create a context manager that will automatically reuse the current canvas / figure.
 
     Args:
